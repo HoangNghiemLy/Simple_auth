@@ -1,14 +1,39 @@
-# Simple Basic Auth Example
+# 🔐 Authentication Examples with Node.js & Express
 
-Xác thực Basic Auth với Node.js và Express.
+Minh họa hai phương pháp xác thực cơ bản trong Node.js:
+
+- **Basic Auth**
+- **Cookie-based Auth**
 
 ---
 
-## 1. Chạy server
+## 📑 Mục lục
+
+- [🟦 Simple Basic Auth Example](#basic-auth)
+  - [1️⃣ Chạy server](#basic-run)
+  - [2️⃣ Thông tin đăng nhập](#basic-cred)
+  - [3️⃣ Các route](#basic-routes)
+  - [4️⃣ Kiểm thử với Postman](#basic-test)
+- [🟩 Simple Cookie Auth Example](#cookie-auth)
+  - [1️⃣ Chạy server](#cookie-run)
+  - [2️⃣ Thông tin đăng nhập](#cookie-cred)
+  - [3️⃣ Các route](#cookie-routes)
+  - [4️⃣ Hướng dẫn kiểm thử](#cookie-test)
+  - [5️⃣ Kiểm tra MongoDB](#cookie-db)
+
+---
+
+# 🟦 Simple Basic Auth Example <a name="basic-auth"></a>
+
+Xác thực **Basic Auth** với Node.js và Express.
+
+---
+
+## 1️⃣ Chạy server <a name="basic-run"></a>
 
 Chạy lệnh sau trong thư mục chứa file:
 
-```
+```bash
 node basic_auth.js
 ```
 
@@ -16,14 +41,14 @@ Server sẽ chạy tại: [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 2. Thông tin đăng nhập
+## 2️⃣ Thông tin đăng nhập <a name="basic-cred"></a>
 
 - **Username:** `admin`
 - **Password:** `12345`
 
 ---
 
-## 3. Các route
+## 3️⃣ Các route <a name="basic-routes"></a>
 
 | Route     | Yêu cầu xác thực | Nội dung trả về                           |
 | --------- | ---------------- | ----------------------------------------- |
@@ -33,34 +58,31 @@ Server sẽ chạy tại: [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 4. Kiểm thử các trường hợp với postman
+## 4️⃣ Kiểm thử các trường hợp với Postman <a name="basic-test"></a>
 
----Trường hợp "/"
-<img src="./asset/img/image1.png" alt="Anh minh hoa 5"/>
+- Trường hợp `/` <img src="./asset/img/image1.png" alt="Route /"/>
 
----Trường hợp "/public"
-<img src="./asset/img/image2.png" alt="Anh minh hoa 5"/>
+- Trường hợp `/public` <img src="./asset/img/image2.png" alt="Route /public"/>
 
----Trường hợp "/secure" khi chưa đăng nhập
-<img src="./asset/img/image9.png" alt="Anh minh hoa 5"/>
+- Trường hợp `/secure` khi **chưa đăng nhập** <img src="./asset/img/image9.png" alt="Secure chưa đăng nhập"/>
 
----Trường hợp "/secure" với trường hợp đúng thông tin đăng nhập
-<img src="./asset/img/image3.png" alt="Anh minh hoa 5"/>
+- Trường hợp `/secure` khi **đúng thông tin đăng nhập** <img src="./asset/img/image3.png" alt="Secure đúng tài khoản"/>
 
----Trường hợp "/secure" với trường hợp sai thông tin đăng nhập
-<img src="./asset/img/image4.png" alt="Anh minh hoa 5"/>
-
-# Simple Cookie Auth Example
-
-Xác thực Basic Auth với Node.js và Express.
+- Trường hợp `/secure` khi **sai thông tin đăng nhập** <img src="./asset/img/image4.png" alt="Secure sai tài khoản"/>
 
 ---
 
-## 1. Chạy server
+# 🟩 Simple Cookie Auth Example <a name="cookie-auth"></a>
+
+Xác thực **Cookie-based Auth** với Node.js và Express.
+
+---
+
+## 1️⃣ Chạy server <a name="cookie-run"></a>
 
 Chạy lệnh sau trong thư mục chứa file:
 
-```
+```bash
 node cookie_auth.js
 ```
 
@@ -68,14 +90,14 @@ Server sẽ chạy tại: [http://localhost:3001](http://localhost:3001)
 
 ---
 
-## 2. Thông tin đăng nhập
+## 2️⃣ Thông tin đăng nhập <a name="cookie-cred"></a>
 
 - **Username:** `admin`
 - **Password:** `12345`
 
 ---
 
-## 3. Các route
+## 3️⃣ Các route <a name="cookie-routes"></a>
 
 | Route      | Yêu cầu xác thực | Nội dung trả về                             |
 | ---------- | ---------------- | ------------------------------------------- |
@@ -85,22 +107,16 @@ Server sẽ chạy tại: [http://localhost:3001](http://localhost:3001)
 
 ---
 
-## 4. Hướng dẫn kiểm thử
+## 4️⃣ Hướng dẫn kiểm thử <a name="cookie-test"></a>
 
-### a. Trước khi đăng nhập
+- Trường hợp `/profile` khi **chưa đăng nhập** → _No cookie found_ <img src="./asset/img/image10.png" alt="Profile chưa đăng nhập"/>
 
----Trường hợp "/profile" khi chưa đăng nhập => No cookie found
-<img src="./asset/img/image10.png" alt="Anh minh hoa 5"/>
+- Trường hợp `/login` → thông báo **Logged in**, trả về cookie <img src="./asset/img/image11.png" alt="Login thành công"/> <img src="./asset/img/image12.png" alt="Cookie trả về"/>
 
----Trường hợp "/login" và kết quả thông báo Logged in => Trả về một cookie
-<img src="./asset/img/image11.png" alt="Anh minh hoa 5"/>
+- Trường hợp dùng **GET /profile** sau khi đăng nhập → cookie sẽ được gửi kèm với mã `cookie_token` random <img src="./asset/img/image13.png" alt="Profile có cookie"/>
 
-<img src="./asset/img/image12.png" alt="Anh minh hoa 5"/>
+---
 
----Trường hợp phương thức GET với "/profile", cookie sẽ gửi đến server với mã cookie_token đã được random
+## 5️⃣ Kiểm tra trong MongoDB (Thông tin session) <a name="cookie-db"></a>
 
-<img src="./asset/img/image13.png" alt="Anh minh hoa 5"/>
-
-## 5. Kiểm tra trong MongoDB (Thông tin session)
-
-<img src="./asset/img/image14.png" alt="Anh minh hoa 5"/>
+📸 Minh họa: <img src="./asset/img/image14.png" alt="Session MongoDB"/>
